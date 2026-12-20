@@ -40,14 +40,7 @@ table {
     border-collapse: collapse;
     border-spacing: 0;
 }
-/*========================== 2. GLOBAL BASE STYLES & VARIABLES ==========================*/
-:root {
-    --primary-color: #c78c06;
-    --light-gold:#ffe6ac;
-    --dark-gold:#222;
-    --white:#ffffff
-}
-
+/*========================== 2. GLOBAL BASE STYLES ==========================*/
 *, *::before, *::after {
     box-sizing: border-box;
 }
@@ -97,52 +90,80 @@ p {
     overflow: hidden;
     clip: rect(0, 0, 0, 0);
 }
+/* Links and images */
+a {
+    text-decoration: none;
+    color: inherit;
+}
+img {
+    display: block;
+}
+h2, h3 {
+    color: var(--dark-bg);
+}
+
 /* Buttons */
 .btn {
     display: inline-block;
-    text-decoration: none;
-    padding: 1.25rem 1.75rem;
-    font-size: 1rem;
-    font-weight: 700;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 3px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
     cursor: pointer;
+    transition: background-color 0.3s ease;
 }
 .btn-primary {
     background-color: var(--primary-gold);
-    color: var(--dark-bg);
+    color: var(--white);
+}
+.btn-primary:hover {
+    background-color: #b8860b;
 }
 .btn-dark {
     background-color: var(--dark-bg);
     color: var(--white);
 }
-.btn-vision {
-    background-color: rgba(34, 34, 34, 0.7);
-    color: var(--white);
-    border: 1px solid var(--primary-gold);
+.btn-dark:hover {
+    background-color: #444;
 }
 
-/*========================== 3. HEADER & Navigation (mobile-First) ==========================*/
+/*==========================
+3. HEADER & NAVIGATION (mobile-first)
+==========================*/
 .site-header {
     background-color: var(--dark-bg);
     padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
-.logo-container {
- background-color: var(--primary-gold);
-    padding: 1rem;
-    margin-bottom: 1rem;
+.site-header .wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
 }
 .logo {
-    max-width: 100px;
+    height: 50px;
+    width: auto;
 }
 .nav-list {
     display: flex;
-    flex-direction: column;
-    text-align: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
 }
 .nav-link {
-    display: block;
-    padding: 0.85rem;
-    color: var(--primary-gold);
-    text-decoration: none;
+    display: inline-block;
+    padding: 0.5rem 0.9rem;
+    color: var(--white);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    border-radius: 3px;
+    transition: all 0.3s ease;
 }
 .nav-link.active,
 .nav-link:hover {
@@ -150,90 +171,245 @@ p {
     color: var(--dark-bg);
 }
 .search-form {
-     display: flex;
-     margin-top: 1rem;
- }
- .search-form input[type="search"] {
-     flex: 1;
-     padding: 0.5rem;
-     border: 1px solid var(--primary-gold);
-     font-size: 1rem;
- }
- .search-form button {
-     padding: 0.5rem 0.75rem;
-     background-color: var(--dark-bg);
-     color: var(--primary-gold);
-     border: 1px solid var(--primary-gold);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.search-form input[type="search"] {
+    padding: 0.5rem 0.75rem;
+    border: none;
+    border-radius: 3px;
+    width: 150px;
+    font-size: 0.8rem;
+}
+.search-form button {
+    background-color: transparent;
+    color: var(--primary-gold);
+    border: none;
+    font-size: 1rem;
+    cursor: pointer;
 }
 
-   /*==================4. Hero Banner============================*/
-   .hero-banner {
-    background-image: url('../images/main-banner.jpg');
+/*==========================
+4. HERO BANNER
+==========================*/
+.hero-banner {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+                      url('../images/main-banner.jpg');
     background-size: cover;
     background-position: center;
     padding: 3rem 0;
-   }
-   .hero-content {
-    background-color: rgba(34, 34, 34, 0.7);
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+}
+.hero-content {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: rgba(0, 0, 0, 0.5);
     color: var(--white);
-    padding: 2rem 1.5rem;
-   }
+    padding: 2rem 1.25rem;
+    border-radius: 3px;
+    text-align: center;
+}
+.hero-content p {
+    line-height: 1.8;
+    margin-bottom: 1.75rem;
+}
 
-   /*====================5. About Us Section======================================*/
-   .about-section {
+/*==========================
+5. ABOUT US SECTION
+==========================*/
+.about-section {
     background-color: var(--light-gold);
-    padding: 2rem 0;
-   }
-   .about-image {
-    margin-bottom: 1rem;
-   }
+    padding: 3.75rem 0;
+}
+.about-image {
+    margin-bottom: 1.5rem;
+}
+.about-content p {
+    line-height: 1.8;
+}
 
-   /*=====================6. OUR SERVICE SECTION (CSS Grid)=======================*/
-   .services-section {
-    padding: 2rem 0;
-   }
-   .services-grid {
+/*==========================
+6. OUR SERVICES SECTION (CSS Grid)
+==========================*/
+.services-section {
+    padding: 3.75rem 0;
+}
+.services-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 1rem;
-   }
-   .service-card {
-    background-color: var(--light-gold);
-   }
-   .service-card img {
+    gap: 1.25rem;
+}
+.service-card {
+    background-color: var(--white);
+    border: 1px solid #ddd;
+}
+.service-card img {
     width: 100%;
-   }
-   .service-content {
-    padding: 1.5rem;
-   }
-   .service-content .btn {
-    display: block;
+    height: 250px;
+    object-fit: cover;
+}
+.service-content {
+    padding: 1.25rem;
+}
+.service-content p {
+    font-size: 0.875rem;
+    line-height: 1.8;
+    color: #666;
+}
+
+/*==========================
+7. OUR VISION SECTION
+==========================*/
+.vision-section {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+                      url('../images/vision.jpg');
+    background-size: cover;
+    background-position: center;
+    color: var(--white);
+    padding: 6rem 0;
     text-align: center;
-   }
+}
+.vision-section h2 {
+    color: var(--white);
+}
+.vision-section p {
+    max-width: 600px;
+    margin: 0 auto 1.75rem;
+    line-height: 1.8;
+}
 
-   /*=========================8. OUR TEAM SECTION================================*/
-   .team-section {
-    padding: 2rem 0;
-   }
+/*==========================
+8. OUR TEAM SECTION
+==========================*/
+.team-section {
+    padding: 3.75rem 0;
+}
+.team-member {
+    display: flex;
+    flex-direction: column;       /* stacked on mobile */
+    gap: 1.75rem;
+    margin-bottom: 2.5rem;
+}
+.team-member figure,
+.team-bio {
+    flex: 1;
+}
+.team-bio {
+    background-color: var(--light-gold);
+    padding: 1.75rem;
+}
+.team-role {
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--dark-bg);
+}
+.team-bio p {
+    font-size: 0.875rem;
+    line-height: 1.8;
+}
 
-   /*==============================9. CONTACT US SECTION=======================*/
-   .contact-section {
-    padding: 2rem 0;
-   }
-/*=============================== 10. FOOTER================================*/
+/*==========================
+9. CONTACT US SECTION
+==========================*/
+.contact-section {
+    padding: 3.75rem 0;
+}
+.contact-container {
+    display: flex;
+    flex-direction: column;       /* stacked on mobile */
+    gap: 2.5rem;
+    margin-bottom: 2.5rem;
+}
+.contact-form-block,
+.contact-map-block {
+    flex: 1;
+}
+.contact-section h3 {
+    font-size: 1.25rem;
+}
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+.form-group label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--dark-bg);
+    margin-bottom: 0.3rem;
+}
+.form-group input,
+.form-group textarea {
+    padding: 0.6rem 0.9rem;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    font-size: 0.875rem;
+    font-family: inherit;
+}
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-gold);
+}
+.contact-form .btn {
+    align-self: flex-start;
+}
+.contact-map {
+    width: 100%;
+    height: 300px;
+    border: none;
+}
+.hours-table {
+    width: 100%;
+}
+.hours-table thead {
+    background-color: var(--light-gold);
+}
+.hours-table th,
+.hours-table td {
+    padding: 0.9rem;
+    border: 1px solid #ddd;
+    text-align: left;
+    font-size: 0.875rem;
+}
+.hours-table th {
+    font-weight: 700;
+}
+
+/*==========================
+10. FOOTER
+==========================*/
 .site-footer {
     background-color: var(--dark-bg);
-    color: var(--primary-gold);
-    padding: 1.5rem 0;
-    font-size: 0.9rem;
+    color: var(--gray);
+    padding: 1.75rem 0;
+    text-align: center;
+    font-size: 0.75rem;
+}
+.site-footer p {
+    margin: 0;
 }
 .site-footer a {
     color: var(--primary-gold);
 }
+.site-footer a:hover {
+    color: var(--white);
+}
+
+
 /*==============================11. DESKTOP STYLES (min-width: 760px)=======================*/
 @media screen and (min-width: 760px) {
     /* Header layout using Flexbox */
     .site-header .wrapper {
+    flex-direction: row;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -265,7 +441,7 @@ p {
     margin-bottom: 0;
     }
     /* Services 6-column Grid (top row: 2 cards spanning 3 cols; bottom row: 3 cards spanning 2 cols)*/
-    .service-grid {
+    .services-grid {
     grid-template-columns: repeat(6, 1fr);
     }
     .service-card:nth-child(1),
@@ -276,5 +452,30 @@ p {
     .service-card:nth-child(4),
     .service-card:nth-child(5){
         grid-column: span 2;
+    }
+
+    /* Team: photo and bio side by side, second member flipped */
+    .team-member {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+    .team-member-reverse {
+        flex-direction: row-reverse;
+    }
+
+    /* Contact: form left, map right */
+    .contact-container {
+        flex-direction: row;
+    }
+    .contact-map {
+        height: 400px;
+    }
+
+    /* Bigger headings on desktop */
+    h1 {
+        font-size: 3.25rem;
+    }
+    h2 {
+        font-size: 2.5rem;
     }
 }
